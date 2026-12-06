@@ -108,14 +108,14 @@ with c1:
     fig_comp = go.Figure(go.Bar(
         x=conteo_cat["Casos"],
         y=conteo_cat["Categoria"],
-        orientation="h"
-    fig_comp.update_yaxes(autorange="reversed"),
+        orientation="h",
         marker_color=colores_barras,
         text=conteo_cat["Casos"],
         textposition="outside"
     ))
+    fig_comp.update_yaxes(autorange="reversed")
     fig_comp.update_layout(
-        title=f"{mayor_cat} lidera la incidencia con {conteo_cat.iloc[-1]['Casos']} casos",
+        title=f"{mayor_cat} lidera la incidencia con {conteo_cat.iloc[0]['Casos']} casos",
         xaxis_title="Cantidad de incidentes (casos)",
         yaxis_title="Categoría delictiva",
         showlegend=False,
